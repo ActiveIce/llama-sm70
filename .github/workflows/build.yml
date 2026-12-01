@@ -16,7 +16,7 @@ env:
    
 jobs:
   build:
-    runs-on: windows-2022
+    runs-on: windows-2025-vs2026
 
     steps:
     - name: Setup cmake
@@ -79,7 +79,7 @@ jobs:
       run: |
         git clone https://github.com/ggml-org/llama.cpp --depth 1
         pushd llama.cpp
-        call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
+        call "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
         cmake -S . -B build -G "Ninja Multi-Config" ^
           -DCMAKE_TOOLCHAIN_FILE=cmake/x64-windows-llvm.cmake ^
           -DLLAMA_BUILD_BORINGSSL=ON ^
@@ -91,6 +91,7 @@ jobs:
           -DGGML_CUDA=ON ^
           -DGGML_CUDA_FA_ALL_QUANTS=ON ^
           -DCMAKE_CUDA_ARCHITECTURES="70-real" ^
+          -DCMAKE_CUDA_FLAGS="-allow-unsupported-compiler" ^
           -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_SERVER=ON -DGGML_RPC=ON
         set /A NINJA_JOBS=%NUMBER_OF_PROCESSORS%-1
         cmake --build build --config Release -j %NINJA_JOBS%
