@@ -79,8 +79,8 @@ jobs:
       run: |
         git clone https://github.com/ggml-org/llama.cpp --depth 1
         pushd llama.cpp
-        call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
         set "PATH=C:\Program Files\LLVM\bin;%PATH%"
+        call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
         cmake -S . -B build -G "Ninja Multi-Config" ^
           -DCMAKE_TOOLCHAIN_FILE=cmake/x64-windows-llvm.cmake ^
           -DLLAMA_BUILD_BORINGSSL=ON ^
