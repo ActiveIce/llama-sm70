@@ -71,7 +71,7 @@ jobs:
 
     - name: Install LLVM
       run: |
-        choco install llvm
+        choco install llvm --version=22.1.8
         echo "C:\Program Files\LLVM\bin" >> $env:GITHUB_PATH
     
     - name: Build
